@@ -1,7 +1,10 @@
+import os
 import pickle
 import pandas as pd
 # pyrefly: ignore[missing-import]
 import streamlit as st
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 st.set_page_config(page_title="ML Assignment 2")
 st.title("Machine Learning Assignment 2")
@@ -9,7 +12,7 @@ st.title("Machine Learning Assignment 2")
 tab_one, tab_two = st.tabs(["Titanic survival", "Heart disease"])
 
 with tab_one:
-    with open("titanic_model.pkl", "rb") as f:
+    with open(os.path.join(BASE_DIR, "titanic_model.pkl"), "rb") as f:
         saved = pickle.load(f)
     enc = saved["encoders"]
 
@@ -32,7 +35,7 @@ with tab_one:
             st.error("This passenger would not have survived.")
 
 with tab_two:
-    with open("heart_model.pkl", "rb") as f:
+    with open(os.path.join(BASE_DIR, "heart_model.pkl"), "rb") as f:
         saved_h = pickle.load(f)
     cp_names = {1: "Typical angina", 2: "Atypical angina", 3: "Non-anginal pain", 4: "Asymptomatic"}
 
